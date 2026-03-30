@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: rust_app
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgres://rust:123@db:5432/shorter
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:15-alpine
+    container_name: shorter_db
+    environment:
+      POSTGRES_USER: rust
+      POSTGRES_PASSWORD: "123"
+      POSTGRES_DB: shorter
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rust -d shorter"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:

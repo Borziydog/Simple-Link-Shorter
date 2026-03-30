@@ -1,0 +1,13 @@
+[package]
+name = "shorter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.8"
+serde = { version = "1.0.228", features = ["derive"]}
+tokio = { version = "1.50.0", features = ["full"] }
+sqlx = {version = "0.8.6", features = ["runtime-tokio", "tls-rustls", "postgres", "macros"]}
+tracing-subscriber = "0.3.23"
+rand = "0.10.0"
+dotenv = "0.15.0"
